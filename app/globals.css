@@ -1,26 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-bg-base: #090B0F;
+  --color-bg-surface: #0F1117;
+  --color-bg-elevated: #161922;
+  --color-bg-overlay: #1C2030;
+  --color-bg-input: #111520;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-border-subtle: #1A1F2E;
+  --color-border-dim: #252B3B;
+  --color-border-strong: #2E3550;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-text-primary: #E4E8F0;
+  --color-text-secondary: #8691A8;
+  --color-text-muted: #4B5468;
+  --color-text-inverse: #090B0F;
+
+  --color-accent-strong: #2563EB;
+  --color-accent-dim: #1E3A8A;
+  --color-accent-ghost: #1D3461;
+  --color-accent-tint: #0F1E3C;
+
+  --color-status-critical: #DC2626;
+  --color-status-critical-dim: #7F1D1D;
+  --color-status-high: #D97706;
+  --color-status-high-dim: #78350F;
+  --color-status-medium: #CA8A04;
+  --color-status-medium-dim: #713F12;
+  --color-status-low: #059669;
+  --color-status-low-dim: #064E3B;
+  --color-status-info: #6B7280;
+
+  --color-mono-bg: #0C0E14;
+  --color-mono-text: #A8B4C8;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+
+  --font-size-2xs: 10px;
+  --line-height-2xs: 14px;
+  --font-size-xs: 11px;
+  --line-height-xs: 16px;
+  --font-size-sm: 12px;
+  --line-height-sm: 18px;
+  --font-size-base: 13px;
+  --line-height-base: 20px;
+  --font-size-md: 14px;
+  --line-height-md: 22px;
+  --font-size-lg: 16px;
+  --line-height-lg: 24px;
+  --font-size-xl: 20px;
+  --line-height-xl: 28px;
+  --font-size-2xl: 28px;
+  --line-height-2xl: 36px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --animate-fade-in: fadeIn 150ms ease-out;
+  --animate-slide-in-right: slideInRight 200ms ease-out;
+  --animate-slide-in-up: slideInUp 150ms ease-out;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes slideInRight {
+    0% { transform: translateX(16px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes slideInUp {
+    0% { transform: translateY(8px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
   }
 }
 
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #090B0F;
+  color: #E4E8F0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090B0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #252B3B;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2E3550;
+}
+
+/* Selection */
+::selection {
+  background: #1D3461;
+  color: #E4E8F0;
+}
+
+/* Table styles */
+.ops-table th {
+  font-size: 11px;
+  font-weight: 500;
+  color: #4B5468;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 12px;
+  height: 32px;
+  border-bottom: 1px solid #1A1F2E;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.ops-table td {
+  padding: 0 12px;
+  height: 36px;
+  border-bottom: 1px solid #1A1F2E;
+  font-size: 12px;
+  color: #E4E8F0;
+  white-space: nowrap;
+}
+
+.ops-table tr:hover td {
+  background-color: #161922;
+  cursor: pointer;
+}
+
+.ops-table tr.selected td {
+  background-color: #0F1E3C;
+}
+
+/* Chart overrides */
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.recharts-cartesian-grid line {
+  stroke: #1A1F2E;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 1px solid #2563EB;
+  outline-offset: 2px;
 }
